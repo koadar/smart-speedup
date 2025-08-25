@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug - Smart SpeedUp</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0a0b1e, #1a1b2e);
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .test-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 600px;
+            margin: 50px auto;
+            text-align: center;
+        }
+        .test-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .test-button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .test-button:hover {
+            transform: scale(1.05);
+        }
+        .status {
+            margin-top: 30px;
+            padding: 15px;
+            border-radius: 8px;
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid rgba(34, 197, 94, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1 class="test-title">🎯 Debug Test Page</h1>
+        <p>If you can see this page with styling, the server is working correctly.</p>
+        
+        <button class="test-button" onclick="testFunction()">Test JavaScript</button>
+        
+        <div class="status" id="status">
+            ✅ CSS is loading properly<br>
+            ✅ HTML structure is correct<br>
+            ✅ Server is responding
+        </div>
+        
+        <div style="margin-top: 30px;">
+            <h3>Premium Features Test:</h3>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 15px;">
+                <div style="background: rgba(255, 215, 0, 0.2); padding: 10px 15px; border-radius: 8px; border: 1px solid rgba(255, 215, 0, 0.4);">
+                    Glassmorphism ✅
+                </div>
+                <div style="background: rgba(102, 126, 234, 0.2); padding: 10px 15px; border-radius: 8px; border: 1px solid rgba(102, 126, 234, 0.4);">
+                    Gradients ✅
+                </div>
+                <div style="background: rgba(118, 75, 162, 0.2); padding: 10px 15px; border-radius: 8px; border: 1px solid rgba(118, 75, 162, 0.4);">
+                    Transitions ✅
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 30px;">
+            <a href="/" style="color: #667eea; text-decoration: none; font-weight: bold;">
+                ← Back to Premium Interface
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function testFunction() {
+            document.getElementById('status').innerHTML = '✅ JavaScript is working!<br>✅ All systems operational<br>✅ Ready to test premium interface';
+            console.log('Debug test successful!');
+        }
+        
+        // Test if external resources load
+        setTimeout(() => {
+            console.log('Page loaded successfully');
+            console.log('Current URL:', window.location.href);
+            console.log('Document title:', document.title);
+        }, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Processing Complete - Smart SpeedUp Premium</title>
+  
+  <!-- Google Fonts for Premium Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Premium Styles -->
+  <link rel="stylesheet" href="/static/premium-styles.css" />
+  
+  <!-- Font Awesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    .success-animation {
+      animation: success-bounce 0.6s ease-out;
+    }
+    
+    @keyframes success-bounce {
+      0% { transform: scale(0.8) rotate(-10deg); opacity: 0; }
+      50% { transform: scale(1.1) rotate(5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    
+    .stat-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.3s var(--ease-premium);
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-glow);
+    }
+    
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      background: var(--gradient-primary);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+    
+    .stat-label {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .video-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    
+    @media (max-width: 768px) {
+      .video-container {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .video-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      transition: all 0.3s var(--ease-premium);
+    }
+    
+    .video-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .video-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .premium-video {
+      width: 100%;
+      border-radius: var(--radius-md);
+      background: #000;
+      border: 1px solid var(--glass-border);
+    }
+    
+    .download-section {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin: 2rem 0;
+      text-align: center;
+    }
+    
+    .download-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    
+    .download-btn {
+      background: var(--gradient-secondary);
+      color: var(--text-primary);
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s var(--ease-premium);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .download-btn:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .segments-timeline {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin: 2rem 0;
+    }
+    
+    .timeline-header {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .segment-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin: 0.5rem 0;
+      transition: all 0.3s ease;
+    }
+    
+    .segment-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateX(5px);
+    }
+    
+    .segment-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+    
+    .segment-time {
+      font-weight: 600;
+      color: var(--gold);
+    }
+    
+    .segment-speed {
+      background: var(--gradient-primary);
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    
+    .segment-reason {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+    
+    .timeline-btn {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .timeline-btn:hover {
+      transform: scale(1.1);
+      box-shadow: var(--shadow-glow);
+    }
+    
+    .playhead {
+      transition: left 0.1s ease;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    }
+    
+    .segment.speed-1 { background: rgba(34, 197, 94, 0.3); }
+    .segment.speed-2 { background: rgba(251, 191, 36, 0.3); }
+    .segment.speed-3 { background: rgba(239, 68, 68, 0.3); }
+  </style>
+</head>
+<body>
+  <div class="hero-container">
+    <!-- Success Header -->
+    <header class="hero-header success-animation">
+      <div style="font-size: 4rem; margin-bottom: 1rem;">
+        <i class="fas fa-check-circle" style="color: #22c55e;"></i>
+      </div>
+      <h1 class="hero-title">
+        Processing Complete! ✨
+      </h1>
+      <p class="hero-subtitle">
+        Your video has been optimized with AI-powered speed adjustments
+      </p>
+    </header>
+
+    <!-- Performance Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">{{ result.processing_time | round(1) }}s</div>
+        <div class="stat-label">Processing Time</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ result.speed_segments | length }}</div>
+        <div class="stat-label">Speed Segments</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ result.writing_blocks | length }}</div>
+        <div class="stat-label">Writing Blocks</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ result.cache_hits }}</div>
+        <div class="stat-label">Cache Hits</div>
+      </div>
+    </div>
+
+    <!-- Video Comparison -->
+    <div class="video-container">
+      <div class="video-card">
+        <div class="video-title">
+          <i class="fas fa-video" style="color: var(--text-secondary);"></i>
+          Original Video
+        </div>
+        <video controls class="premium-video">
+          <source src="{{ input_video_url }}" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      
+      <div class="video-card">
+        <div class="video-title">
+          <i class="fas fa-magic" style="color: #ffd700;"></i>
+          AI-Optimized Video
+        </div>
+        <video controls class="premium-video">
+          <source src="{{ output_video_url }}" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+
+    <!-- Download Section -->
+    <div class="download-section">
+      <h2 style="margin-bottom: 1rem; font-size: 1.5rem; font-weight: 700;">
+        <i class="fas fa-download" style="margin-right: 0.5rem; color: #667eea;"></i>
+        Download Your Results
+      </h2>
+      <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+        Multiple formats available for your convenience
+      </p>
+      
+      <div class="download-buttons">
+        <a href="{{ output_video_url }}" download class="download-btn">
+          <i class="fas fa-file-video"></i>
+          Download MP4
+        </a>
+        {% if edl_url %}
+        <a href="{{ edl_url }}" download class="download-btn">
+          <i class="fas fa-file-code"></i>
+          Download EDL
+        </a>
+        {% endif %}
+        {% if features_url %}
+        <a href="{{ features_url }}" download class="download-btn">
+          <i class="fas fa-file-alt"></i>
+          Download Features
+        </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Interactive Timeline Editor -->
+    <div class="timeline-editor">
+      <div class="timeline-header">
+        <i class="fas fa-cut" style="color: #ffd700;"></i>
+        Interactive Timeline Editor
+      </div>
+      
+      <div class="timeline-container" id="timeline-container">
+        <!-- Waveform visualization -->
+        <div class="waveform" id="waveform"></div>
+        
+        <!-- Timeline segments -->
+        <div class="timeline-segments" id="timeline-segments">
+          {% for segment in result.speed_segments %}
+          <div class="segment speed-{{ (segment.speed) | round | int }}" 
+               style="width: {{ ((segment.end - segment.start) / result.video_info.duration * 100) }}%;"
+               data-start="{{ segment.start }}" 
+               data-end="{{ segment.end }}" 
+               data-speed="{{ segment.speed }}"
+               title="Speed: {{ "%.1f" | format(segment.speed) }}x ({{ "%.1f" | format(segment.start) }}s - {{ "%.1f" | format(segment.end) }}s)">
+            {{ "%.1f" | format(segment.speed) }}x
+          </div>
+          {% endfor %}
+        </div>
+        
+        <!-- Playhead -->
+        <div class="playhead" id="playhead" style="position: absolute; top: 0; bottom: 0; width: 2px; background: #ffd700; z-index: 10; left: 0%;"></div>
+      </div>
+      
+      <!-- Timeline Controls -->
+      <div style="display: flex; align-items: center; gap: 1rem; margin-top: 1rem; justify-content: center;">
+        <button onclick="playTimeline()" class="timeline-btn">
+          <i class="fas fa-play" id="play-icon"></i>
+        </button>
+        <button onclick="resetTimeline()" class="timeline-btn">
+          <i class="fas fa-stop"></i>
+        </button>
+        <div style="flex: 1; max-width: 300px;">
+          <input type="range" id="timeline-scrubber" min="0" max="100" value="0" 
+                 style="width: 100%; accent-color: #ffd700;">
+        </div>
+        <span id="current-time" style="color: var(--text-secondary); font-size: 0.9rem;">0:00 / {{ "%.0f" | format(result.video_info.duration // 60) }}:{{ "%02.0f" | format(result.video_info.duration % 60) }}</span>
+      </div>
+    </div>
+
+    <!-- Speed Segments Timeline -->
+    <div class="segments-timeline">
+      <div class="timeline-header">
+        <i class="fas fa-clock" style="color: #ffd700;"></i>
+        Processing Timeline
+      </div>
+      
+      {% for segment in result.speed_segments %}
+      <div class="segment-item">
+        <div class="segment-header">
+          <div class="segment-time">
+            {{ "%.1f" | format(segment.start) }}s - {{ "%.1f" | format(segment.end) }}s
+          </div>
+          <div class="segment-speed">{{ "%.1f" | format(segment.speed) }}x</div>
+        </div>
+        <div class="segment-reason">{{ segment.reason }}</div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Action Buttons -->
+    <div style="text-align: center; margin: 3rem 0;">
+      <a href="/" class="premium-button" style="text-decoration: none; margin-right: 1rem;">
+        <i class="fas fa-plus" style="margin-right: 0.5rem;"></i>
+        Process Another Video
+      </a>
+      
+      <button onclick="sharePage()" class="premium-button" style="background: var(--gradient-secondary);">
+        <i class="fas fa-share" style="margin-right: 0.5rem;"></i>
+        Share Results
+      </button>
+    </div>
+
+    <!-- Premium Footer -->
+    <footer class="premium-footer">
+      <p>
+        <i class="fas fa-copyright" style="margin-right: 0.25rem;"></i>
+        Smart SpeedUp • Premium AI Video Intelligence Platform
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // Animate stats on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      const statValues = document.querySelectorAll('.stat-value');
+      
+      statValues.forEach((stat, index) => {
+        const finalValue = stat.textContent;
+        stat.textContent = '0';
+        
+        setTimeout(() => {
+          animateNumber(stat, 0, parseFloat(finalValue), 1000);
+        }, index * 200);
+      });
+    });
+    
+    function animateNumber(element, start, end, duration) {
+      const range = end - start;
+      const startTime = performance.now();
+      
+      function updateNumber(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        
+        const current = start + (range * easeOutCubic(progress));
+        
+        if (element.textContent.includes('s')) {
+          element.textContent = current.toFixed(1) + 's';
+        } else {
+          element.textContent = Math.round(current);
+        }
+        
+        if (progress < 1) {
+          requestAnimationFrame(updateNumber);
+        }
+      }
+      
+      requestAnimationFrame(updateNumber);
+    }
+    
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+    
+    function sharePage() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'Smart SpeedUp Results',
+          text: 'Check out my AI-optimized video processing results!',
+          url: window.location.href
+        });
+      } else {
+        // Fallback: copy URL to clipboard
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          alert('Link copied to clipboard!');
+        });
+      }
+    }
+    
+    // Add smooth scroll behavior
+    document.documentElement.style.scrollBehavior = 'smooth';
+    
+    // Add parallax effect to video cards
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const videoCards = document.querySelectorAll('.video-card');
+      
+      videoCards.forEach((card, index) => {
+        const rate = scrolled * -0.5;
+        card.style.transform = `translateY(${rate}px)`;
+      });
+    });
+    
+    // Timeline Editor Functionality
+    let isPlaying = false;
+    let timelineInterval;
+    const duration = {{ result.video_info.duration }};
+    let currentTime = 0;
+    
+    function playTimeline() {
+      const playIcon = document.getElementById('play-icon');
+      const playhead = document.getElementById('playhead');
+      const scrubber = document.getElementById('timeline-scrubber');
+      
+      if (!isPlaying) {
+        isPlaying = true;
+        playIcon.className = 'fas fa-pause';
+        
+        timelineInterval = setInterval(() => {
+          currentTime += 0.1;
+          const progress = (currentTime / duration) * 100;
+          
+          if (progress >= 100) {
+            resetTimeline();
+            return;
+          }
+          
+          playhead.style.left = progress + '%';
+          scrubber.value = progress;
+          updateTimeDisplay(currentTime);
+        }, 100);
+      } else {
+        pauseTimeline();
+      }
+    }
+    
+    function pauseTimeline() {
+      isPlaying = false;
+      document.getElementById('play-icon').className = 'fas fa-play';
+      if (timelineInterval) {
+        clearInterval(timelineInterval);
+      }
+    }
+    
+    function resetTimeline() {
+      pauseTimeline();
+      currentTime = 0;
+      document.getElementById('playhead').style.left = '0%';
+      document.getElementById('timeline-scrubber').value = 0;
+      updateTimeDisplay(0);
+    }
+    
+    function updateTimeDisplay(time) {
+      const minutes = Math.floor(time / 60);
+      const seconds = Math.floor(time % 60);
+      const totalMinutes = Math.floor(duration / 60);
+      const totalSeconds = Math.floor(duration % 60);
+      
+      document.getElementById('current-time').textContent = 
+        `${minutes}:${seconds.toString().padStart(2, '0')} / ${totalMinutes}:${totalSeconds.toString().padStart(2, '0')}`;
+    }
+    
+    // Timeline scrubber interaction
+    document.getElementById('timeline-scrubber').addEventListener('input', (e) => {
+      const progress = parseFloat(e.target.value);
+      currentTime = (progress / 100) * duration;
+      document.getElementById('playhead').style.left = progress + '%';
+      updateTimeDisplay(currentTime);
+    });
+    
+    // Timeline click to seek
+    document.getElementById('timeline-container').addEventListener('click', (e) => {
+      const rect = e.target.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const progress = (clickX / rect.width) * 100;
+      
+      currentTime = (progress / 100) * duration;
+      document.getElementById('playhead').style.left = progress + '%';
+      document.getElementById('timeline-scrubber').value = progress;
+      updateTimeDisplay(currentTime);
+    });
+    
+    // Segment hover effects
+    document.querySelectorAll('.segment').forEach(segment => {
+      segment.addEventListener('mouseenter', () => {
+        segment.style.transform = 'scaleY(1.1)';
+        segment.style.zIndex = '20';
+      });
+      
+      segment.addEventListener('mouseleave', () => {
+        segment.style.transform = 'scaleY(1)';
+        segment.style.zIndex = '1';
+      });
+      
+      segment.addEventListener('click', () => {
+        const start = parseFloat(segment.dataset.start);
+        const speed = parseFloat(segment.dataset.speed);
+        
+        currentTime = start;
+        const progress = (start / duration) * 100;
+        document.getElementById('playhead').style.left = progress + '%';
+        document.getElementById('timeline-scrubber').value = progress;
+        updateTimeDisplay(currentTime);
+        
+        // Show segment info
+        showSegmentInfo(segment);
+      });
+    });
+    
+    function showSegmentInfo(segment) {
+      const start = parseFloat(segment.dataset.start);
+      const end = parseFloat(segment.dataset.end);
+      const speed = parseFloat(segment.dataset.speed);
+      
+      // Create tooltip
+      const tooltip = document.createElement('div');
+      tooltip.style.cssText = `
+        position: fixed;
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        border-radius: 8px;
+        padding: 12px;
+        color: var(--text-primary);
+        font-size: 0.9rem;
+        z-index: 1000;
+        pointer-events: none;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        box-shadow: var(--shadow-lg);
+      `;
+      
+      tooltip.innerHTML = `
+        <div style="font-weight: 600; margin-bottom: 4px;">Segment Details</div>
+        <div>Time: ${start.toFixed(1)}s - ${end.toFixed(1)}s</div>
+        <div>Speed: ${speed.toFixed(1)}x</div>
+        <div>Duration: ${(end - start).toFixed(1)}s</div>
+      `;
+      
+      document.body.appendChild(tooltip);
+      
+      // Remove after 2 seconds
+      setTimeout(() => {
+        tooltip.remove();
+      }, 2000);
+    }
+    
+    // Initialize waveform visualization
+    function initWaveform() {
+      const waveform = document.getElementById('waveform');
+      let waveformHTML = '';
+      
+      for (let i = 0; i < 100; i++) {
+        const height = Math.random() * 50 + 10;
+        waveformHTML += `<div style="position: absolute; left: ${i}%; bottom: 0; width: 1%; height: ${height}%; background: rgba(102, 126, 234, 0.3); border-radius: 1px;"></div>`;
+      }
+      
+      waveform.innerHTML = waveformHTML;
+    }
+    
+    // Initialize timeline on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      initWaveform();
+      updateTimeDisplay(0);
+    });
+  </script>
+</body>
+</html>

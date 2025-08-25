@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart SpeedUp – Result</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="container"><h1>Processing result</h1></header>
+    <main class="container">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Original</h3>
+          <video controls src="/download?path={{ input_path }}" style="width:100%;max-height:420px"></video>
+        </div>
+        <div class="card">
+          <h3>Processed</h3>
+          <video controls src="/download?path={{ output_path }}" style="width:100%;max-height:420px"></video>
+          <div class="actions">
+            <a class="button" href="/download?path={{ output_path }}">Download MP4</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Detected speed-up segments</h3>
+        {% if segments and segments|length > 0 %}
+        <div class="stats">
+          <span class="stat">Preset: <strong>{{ preset_used }}</strong></span>
+          <span class="stat">Segments: <strong>{{ segments|length }}</strong></span>
+          <span class="stat">Processing: <strong>{{ '%.1f'|format(result.processing_time) }}s</strong></span>
+          <span class="stat">Cache hits: <strong>{{ result.cache_hits }}</strong></span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Start (s)</th>
+              <th>End (s)</th>
+              <th>Speed (×)</th>
+              <th>Reason</th>
+              <th>Quality</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for segment in result.speed_segments %}
+            <tr {% if segment.features.borderline_flag %}class="borderline"{% endif %}>
+              <td>{{ loop.index }}</td>
+              <td>{{ '%.2f'|format(segment.start) }}</td>
+              <td>{{ '%.2f'|format(segment.end) }}</td>
+              <td>{{ '%.1f'|format(segment.speed) }}</td>
+              <td>{{ segment.reason }}</td>
+              <td>
+                <span class="quality-score" data-score="{{ segment.features.quality_score }}">
+                  {{ '%.1f'|format(segment.features.quality_score * 100) }}%
+                </span>
+                {% if segment.features.borderline_flag %}
+                  <span class="borderline-flag">⚠️</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <p>No low-information segments detected. Output equals input.</p>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <h3>Processing trace</h3>
+        <pre class="log">
+{% for step in steps %}{{ step.event }} {{ step.payload }}
+{% endfor %}
+        </pre>
+      </div>
+
+      <div class="actions">
+        <a class="button" href="/">Process another video</a>
+      </div>
+    </main>
+  </body>
+  </html>
+
+

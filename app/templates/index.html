@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart SpeedUp</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="container"><h1>Smart SpeedUp</h1><p>Auto-speed low-information writing segments to save time.</p></header>
+    <main class="container card">
+      <form action="/process" method="post" enctype="multipart/form-data">
+        <div class="field">
+          <label>Video file</label>
+          <input type="file" name="video" accept="video/*" required />
+        </div>
+        
+        <div class="field">
+          <label>Processing preset</label>
+          <select name="preset" id="preset-select" onchange="updatePresetDescription()">
+            {% for preset_id, preset in presets.items() %}
+            <option value="{{ preset_id }}" {% if preset_id == 'default' %}selected{% endif %}>
+              {{ preset.name }}
+            </option>
+            {% endfor %}
+          </select>
+          <div id="preset-description" class="preset-desc">
+            Balanced settings for general use
+          </div>
+        </div>
+        
+        <details class="advanced-options">
+          <summary>Advanced options (override preset)</summary>
+          <div class="grid">
+            <div class="field">
+              <label>Whisper model</label>
+              <select name="whisper_model">
+                <option value="">Use preset</option>
+                <option value="tiny">tiny</option>
+                <option value="base">base</option>
+                <option value="small">small</option>
+                <option value="medium">medium</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>OCR languages (comma-separated)</label>
+              <input type="text" name="ocr_languages" placeholder="en,es,fr..." />
+            </div>
+            <div class="field">
+              <label><input type="checkbox" name="roi_detection" /> ROI detection</label>
+            </div>
+            <div class="field">
+              <label>Repeat threshold</label>
+              <input type="number" step="1" name="repeat_thresh" placeholder="Use preset" />
+            </div>
+            <div class="field">
+              <label>Silence threshold</label>
+              <input type="number" step="0.01" name="silence_thresh" placeholder="Use preset" />
+            </div>
+            <div class="field">
+              <label>Max speed</label>
+              <input type="number" step="0.1" name="max_speed" placeholder="Use preset" />
+            </div>
+          </div>
+        </details>
+        
+        <div class="field">
+          <label><input type="checkbox" name="force_speedup_on_writing" /> Force speed-up on all writing blocks</label>
+        </div>
+        <div class="field">
+          <label>Force entire-video speed (0 = off)</label>
+          <input type="number" step="0.1" name="force_speed_entire" value="0.0" />
+        </div>
+        <div class="actions">
+          <button type="submit">Process video</button>
+        </div>
+      </form>
+      <p class="note">All processing is local; no paid services or cloud required. ffmpeg must be installed.</p>
+    </main>
+    
+    <script>
+      const presets = {{ presets | tojson }};
+      
+      function updatePresetDescription() {
+        const select = document.getElementById('preset-select');
+        const desc = document.getElementById('preset-description');
+        const preset = presets[select.value];
+        desc.textContent = preset ? preset.description : '';
+      }
+      
+      // Initialize
+      updatePresetDescription();
+    </script>
+    <footer class="container">© Smart SpeedUp</footer>
+  </body>
+  </html>
+
+

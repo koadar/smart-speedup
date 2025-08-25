@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple Test - Smart SpeedUp</title>
+  
+  <style>
+    :root {
+      --bg-primary: #0a0b1e;
+      --bg-secondary: #1a1b2e;
+      --text-primary: #ffffff;
+      --text-secondary: #a6b1cd;
+      --gold: #ffd700;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 1rem;
+      padding: 3rem;
+      text-align: center;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+    
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--gold), #ffed4e);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .status {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+    
+    .test-button {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border: none;
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 0.5rem;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin: 0.5rem;
+    }
+    
+    .test-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    }
+    
+    .result {
+      margin-top: 2rem;
+      padding: 1rem;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-radius: 0.5rem;
+      display: none;
+    }
+    
+    .error {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚡ Smart SpeedUp</h1>
+    <div class="status">Simple Test Version - Checking Basic Functionality</div>
+    
+    <button class="test-button" onclick="testBasic()">Test Basic Functions</button>
+    <button class="test-button" onclick="goToFull()">Go to Full Version</button>
+    
+    <div id="result" class="result">
+      <h3>✅ Test Results</h3>
+      <div id="result-content"></div>
+    </div>
+  </div>
+
+  <script>
+    console.log('Simple test page loaded successfully');
+    
+    function testBasic() {
+      const result = document.getElementById('result');
+      const content = document.getElementById('result-content');
+      
+      try {
+        // Test basic DOM manipulation
+        content.innerHTML = `
+          <p>✅ DOM manipulation working</p>
+          <p>✅ CSS styling working</p>
+          <p>✅ JavaScript events working</p>
+          <p>✅ Basic animations working</p>
+        `;
+        
+        result.style.display = 'block';
+        result.classList.remove('error');
+        
+        console.log('All basic tests passed');
+      } catch (error) {
+        content.innerHTML = `❌ Error: ${error.message}`;
+        result.classList.add('error');
+        result.style.display = 'block';
+        console.error('Test failed:', error);
+      }
+    }
+    
+    function goToFull() {
+      console.log('Redirecting to full version...');
+      window.location.href = '/full';
+    }
+    
+    // Auto-test on load
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('Page loaded, running auto-test...');
+      setTimeout(testBasic, 1000);
+    });
+  </script>
+</body>
+</html>

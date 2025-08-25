@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeline Editor - Smart Speedup</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="https://unpkg.com/wavesurfer.js@7"></script>
+    <script src="https://unpkg.com/video.js@8/dist/video.min.js"></script>
+    <link href="https://unpkg.com/video.js@8/dist/video-js.css" rel="stylesheet">
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <h1 class="text-4xl font-bold bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">
+                    Timeline Editor
+                </h1>
+                <p class="text-gray-400 mt-2">Fine-tune your video speed segments with precision</p>
+            </div>
+            <div class="flex space-x-4">
+                <button id="export-btn" class="btn-primary">Export Video</button>
+                <button id="save-project-btn" class="btn-secondary">Save Project</button>
+                <a href="/" class="btn-secondary">Back to Upload</a>
+            </div>
+        </div>
+
+        <!-- Video Player Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+            <!-- Original Video -->
+            <div class="lg:col-span-1">
+                <h3 class="text-xl font-bold mb-4">Original Video</h3>
+                <div class="bg-gray-800 rounded-lg p-4">
+                    <video id="original-video" class="w-full rounded-lg" controls>
+                        <source src="{{ original_video_url }}" type="video/mp4">
+                    </video>
+                    <div class="mt-4 text-sm text-gray-400">
+                        <p>Duration: <span id="original-duration">--:--</span></p>
+                        <p>Current Time: <span id="original-time">--:--</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Processed Video Preview -->
+            <div class="lg:col-span-2">
+                <h3 class="text-xl font-bold mb-4">Processed Preview</h3>
+                <div class="bg-gray-800 rounded-lg p-4">
+                    <video id="preview-video" class="w-full rounded-lg" controls>
+                        <source src="{{ processed_video_url }}" type="video/mp4">
+                    </video>
+                    <div class="mt-4 flex justify-between text-sm text-gray-400">
+                        <div>
+                            <p>Duration: <span id="preview-duration">--:--</span></p>
+                            <p>Current Time: <span id="preview-time">--:--</span></p>
+                        </div>
+                        <div>
+                            <p>Time Saved: <span id="time-saved" class="text-green-400">--:--</span></p>
+                            <p>Compression: <span id="compression-ratio" class="text-blue-400">--%</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timeline Editor -->
+        <div class="bg-gray-800 rounded-lg p-6 mb-8">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold">Interactive Timeline</h3>
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2">
+                        <label class="text-sm">Zoom:</label>
+                        <input type="range" id="timeline-zoom" min="1" max="10" value="1" 
+                               class="w-24 h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                    </div>
+                    <button id="play-pause-btn" class="btn-secondary">
+                        <span id="play-icon">▶️</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Waveform Display -->
+            <div class="mb-4">
+                <div id="waveform" class="w-full h-20 bg-gray-700 rounded"></div>
+            </div>
+
+            <!-- Timeline Canvas -->
+            <div class="relative">
+                <canvas id="timeline-canvas" class="w-full h-32 bg-gray-700 rounded border border-gray-600 cursor-crosshair"></canvas>
+                
+                <!-- Playhead -->
+                <div id="playhead" class="absolute top-0 w-0.5 h-32 bg-red-500 pointer-events-none opacity-80"></div>
+                
+                <!-- Tooltip -->
+                <div id="timeline-tooltip" class="absolute bg-gray-900 text-white text-xs p-2 rounded shadow-lg pointer-events-none opacity-0 transition-opacity z-10">
+                    <div id="tooltip-time">00:00</div>
+                    <div id="tooltip-speed">Speed: 1.0x</div>
+                    <div id="tooltip-reason">Normal playback</div>
+                </div>
+            </div>
+
+            <!-- Timeline Controls -->
+            <div class="flex items-center justify-between mt-4">
+                <div class="flex items-center space-x-4 text-sm">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-4 h-4 bg-green-500 rounded"></div>
+                        <span>Normal Speed (1.0x)</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-4 h-4 bg-yellow-500 rounded"></div>
+                        <span>Moderate Speed (1.5-2.0x)</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-4 h-4 bg-red-500 rounded"></div>
+                        <span>Fast Speed (2.0x+)</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-4 h-4 bg-purple-500 rounded"></div>
+                        <span>ML Prediction</span>
+                    </div>
+                </div>
+                
+                <div class="text-sm text-gray-400">
+                    Click and drag to select segments • Right-click for options
+                </div>
+            </div>
+        </div>
+
+        <!-- Segment Editor -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            <!-- Segment List -->
+            <div class="bg-gray-800 rounded-lg p-6">
+                <h3 class="text-xl font-bold mb-4">Speed Segments</h3>
+                <div class="space-y-3 max-h-96 overflow-y-auto" id="segments-list">
+                    <!-- Segments will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Segment Properties -->
+            <div class="bg-gray-800 rounded-lg p-6">
+                <h3 class="text-xl font-bold mb-4">Segment Properties</h3>
+                <div id="segment-editor" class="space-y-4">
+                    <div class="text-gray-400 text-center py-8">
+                        Select a segment to edit its properties
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advanced Analysis -->
+        <div class="bg-gray-800 rounded-lg p-6 mb-8">
+            <h3 class="text-xl font-bold mb-4">Content Analysis</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Writing Activity Chart -->
+                <div class="bg-gray-700 rounded-lg p-4">
+                    <h4 class="font-semibold mb-2">Writing Activity</h4>
+                    <canvas id="writing-chart" class="w-full h-32"></canvas>
+                </div>
+
+                <!-- Motion Analysis -->
+                <div class="bg-gray-700 rounded-lg p-4">
+                    <h4 class="font-semibold mb-2">Motion Detection</h4>
+                    <canvas id="motion-chart" class="w-full h-32"></canvas>
+                </div>
+
+                <!-- Speech Analysis -->
+                <div class="bg-gray-700 rounded-lg p-4">
+                    <h4 class="font-semibold mb-2">Speech/Silence</h4>
+                    <canvas id="speech-chart" class="w-full h-32"></canvas>
+                </div>
+            </div>
+
+            <!-- AI Insights -->
+            <div class="mt-6 bg-gradient-to-r from-blue-900/20 to-purple-900/20 rounded-lg p-4 border border-blue-500/20">
+                <h4 class="font-semibold mb-2 text-blue-400">🤖 AI Insights</h4>
+                <div id="ai-insights" class="text-sm text-gray-300">
+                    <!-- AI insights will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Export Options -->
+        <div class="bg-gray-800 rounded-lg p-6">
+            <h3 class="text-xl font-bold mb-4">Export Settings</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Output Quality</label>
+                        <select id="output-quality" class="w-full bg-gray-700 rounded-lg px-3 py-2">
+                            <option value="high">High Quality (original resolution)</option>
+                            <option value="medium" selected>Medium Quality (720p)</option>
+                            <option value="low">Low Quality (480p)</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Audio Processing</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" id="normalize-audio" checked class="mr-2">
+                                Normalize audio levels
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" id="crossfade-audio" checked class="mr-2">
+                                Add crossfades between segments
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Export Format</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="radio" name="export-format" value="mp4" checked class="mr-2">
+                                MP4 Video
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="export-format" value="edl" class="mr-2">
+                                EDL (Edit Decision List)
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="export-format" value="project" class="mr-2">
+                                Project File (JSON)
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Additional Options</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" id="include-chapters" class="mr-2">
+                                Include chapter markers
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" id="include-metadata" checked class="mr-2">
+                                Include processing metadata
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Context Menu -->
+    <div id="context-menu" class="fixed bg-gray-800 border border-gray-600 rounded-lg shadow-lg py-2 hidden z-50">
+        <button class="context-menu-item px-4 py-2 text-sm hover:bg-gray-700 w-full text-left" data-action="split">
+            Split Segment
+        </button>
+        <button class="context-menu-item px-4 py-2 text-sm hover:bg-gray-700 w-full text-left" data-action="merge">
+            Merge with Next
+        </button>
+        <button class="context-menu-item px-4 py-2 text-sm hover:bg-gray-700 w-full text-left" data-action="delete">
+            Delete Segment
+        </button>
+        <hr class="border-gray-600 my-1">
+        <button class="context-menu-item px-4 py-2 text-sm hover:bg-gray-700 w-full text-left" data-action="set-normal">
+            Set to Normal Speed
+        </button>
+        <button class="context-menu-item px-4 py-2 text-sm hover:bg-gray-700 w-full text-left" data-action="set-fast">
+            Set to Fast Speed
+        </button>
+    </div>
+
+    <!-- Progress Modal -->
+    <div id="export-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-gray-800 rounded-lg p-6 max-w-md w-full mx-4">
+            <h3 class="text-xl font-bold mb-4">Exporting Video</h3>
+            <div class="space-y-4">
+                <div class="bg-gray-700 rounded-full h-4 overflow-hidden">
+                    <div id="export-progress" class="bg-blue-500 h-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <div class="text-sm text-gray-400">
+                    <div id="export-status">Initializing export...</div>
+                    <div id="export-eta">Estimated time: calculating...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Timeline editor data from server
+        const timelineData = {{ timeline_data | tojson }};
+        const segments = {{ segments | tojson }};
+        const analysisData = {{ analysis_data | tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='timeline-editor.js') }}"></script>
+</body>
+</html>
+
+
+
+
